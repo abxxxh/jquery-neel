@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jquery</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div>
+        <h5 >Hello Jquery</h5>
+    </div>
+    <div>
+        <h1>Selectors</h1>
+        <div id="uniqueElement">
+                  content
+
+        </div>
+
+        <div class="box">Content class1</div>
+         <div class="box">Content class2</div>
+         <h2>To hide</h2>
+    </div>
+    <div>
+        <h1>form</h1>
+        <form>
+            <input type="text" placeholder="Enter Text">
+            <input type="password" placeholder="Enter password"/>
+            <input type="text" name="email"/>
+            <input type="text" name="username"/>
+        </form>
+        <a href="http://example.com">Example</a>
+        <a href="http://example.org">Example Org</a>
+        <a href="https://google.com">Eample Org google</a>
+
+    </div>
+    <div class="container">
+        <p>p1</p>
+        <p>p2</p>
+
+    </div>
+
+  <div class="parent">
+         <p>Direct-Child</p>
+         <p>Direct-Child 2</p>
+
+
+         <div>
+            <p>Not a Direct Child</p>
+         </div>
+  </div>
+
+
+
+    <script>
+///////element selectors   
+$(document).ready(function(){
+    $('h5').text("Hey abi changed the text..using element selectors.?")
+})
+$()
+//id selectors
+$('#uniqueElement').text('New Content for id')
+/////class selectors
+$('.box').text('Class Selectors Updated').css('background-color','yellow')
+//element to hide
+$('h2').hide();
+//attribute selectors
+$('[placeholder]').css('border','2px solid red');
+//value selector
+$('[name="username"]').css('background-color','yellow');
+$('[name="email"]').val('Default Email');
+
+//partialselectors
+$('a[href*="example"]').css('color','red')
+$('a[href^="https://google"]').css('color','green')
+ ///direct child cselector
+
+ $('.parent > p').css('font-weight','bold')
+
+///Descendant Selectors
+$('.container p').css('color','blue');
+
+///-----------------------------------------------
+//--DOM Manipulation
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
