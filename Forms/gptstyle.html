@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gpt Form</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+
+</head>
+<body>
+    
+
+   <div>
+     <form id="employeeform">
+
+      <div>
+        <label name="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name"/>
+      </div>
+
+      <div>
+        <label name="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email"/>
+      </div>
+       <div>
+            <label name="age">Age</label>
+            <input type="number" id="age" name="age" placeholder="Enter your age"/>
+        </div>
+        <div>
+            <label name="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password"/>
+        </div>
+       <div>
+        <label name="department">Department</label>
+        <select id="department" name="department">
+            <option value="">Select Department</option>
+            <option value="HR">HR</option>
+            <option value="IT">IT</option>
+            <option value="Finance">Finance</option>
+        </select>
+       </div>
+
+      <div>
+        <label name="gender">Gender</label>
+        <input type="radio" id="male" name="gender" value="male"/>
+        <label for="male">Male</label>
+        <input type="radio" id="female" name="gender" value="female"/>
+        <label for="female">Female</label>
+      </div>
+
+
+      <div>
+        <label name="skills">Skills</label>
+        <input type="checkbox" id="html" name="skills" value="HTML"/>
+        <label for="html">HTML</label>
+        <input type="checkbox" id="css" name="skills" value="CSS"/>
+        <label for="css">CSS</label>
+        <input type="checkbox" id="javascript" name="skills" value="JavaScript"/>
+        <label for="javascript">JavaScript</label>
+      </div>
+
+
+      <div>
+        <label name="dateo">Date of Joining</label>
+        <input type="date" id="dateo" name="dateo"/>
+      </div>
+
+
+<button type="submit">Submit</button>
+
+
+      
+
+    </form>
+   </div>
+
+
+
+    <script>
+
+        $('#employeeform').submit(function(e){
+            e.preventDefault();
+             let skills = [];
+
+             $('input[type="checkbox"]:checked').each(function(){
+                skills.push($(this).val());
+             })
+
+             let formData={
+                name:$('#name').val(),
+                email:$('#email').val(),
+                age:$('#age').val(),
+                password:$('#password').val(),
+                department:$('#department').val(),
+                skills:skills,
+                gender:$('input[name="gender"]:checked').val(),
+                dateo:$('#dateo').val()
+
+             }
+
+                console.log(formData);
+
+        })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+
+</head>
+<body>
+    <input type="text" placeholder="Search..." id="searchinputx"/>
+    <div>
+     <div>
+  <table>
+    <tr>
+      <th>Fruits</th>
+      <th>Place</th>
+      <th>Cost</th>
+    </tr>
+
+    <tbody id="result">
+
+    </tbody>
+  </table>
+</div>
+
+
+    </div>
+
+
+    <script>
+       let fruits = [
+    { name: "Apple", place: "Kashmir", cost: 120 },
+    { name: "Banana", place: "Tamil Nadu", cost: 40 },
+    { name: "Orange", place: "Nagpur", cost: 80 },
+    { name: "Mango", place: "Andhra Pradesh", cost: 100 },
+    { name: "Guava", place: "Uttar Pradesh", cost: 60 },
+    { name: "Pineapple", place: "Kerala", cost: 90 },
+    { name: "Papaya", place: "Tamil Nadu", cost: 50 },
+    { name: "Watermelon", place: "Karnataka", cost: 30 },
+    { name: "Grapes", place: "Maharashtra", cost: 110 },
+    { name: "Strawberry", place: "Himachal Pradesh", cost: 180 },
+    { name: "Kiwi", place: "Sikkim", cost: 220 },
+    { name: "Pomegranate", place: "Maharashtra", cost: 160 },
+    { name: "Cherry", place: "Jammu & Kashmir", cost: 300 },
+    { name: "Pear", place: "Himachal Pradesh", cost: 140 },
+    { name: "Peach", place: "Uttarakhand", cost: 170 },
+    { name: "Sapota", place: "Tamil Nadu", cost: 70 },
+    { name: "Custard Apple", place: "Madhya Pradesh", cost: 90 },
+    { name: "Dragon Fruit", place: "Gujarat", cost: 250 },
+    { name: "Lychee", place: "Bihar", cost: 130 },
+    { name: "Jackfruit", place: "Kerala", cost: 60 },
+    { name: "Fig", place: "Pune", cost: 210 },
+    { name: "Blackberry", place: "Himachal Pradesh", cost: 280 },
+    { name: "Blueberry", place: "Meghalaya", cost: 320 },
+    { name: "Raspberry", place: "Sikkim", cost: 290 },
+    { name: "Coconut", place: "Kerala", cost: 45 },
+    { name: "Lemon", place: "Andhra Pradesh", cost: 20 },
+    { name: "Lime", place: "Tamil Nadu", cost: 25 },
+    { name: "Plum", place: "Himachal Pradesh", cost: 150 },
+    { name: "Apricot", place: "Ladakh", cost: 260 },
+    { name: "Date", place: "Rajasthan", cost: 200 },
+    { name: "Mulberry", place: "Punjab", cost: 190 },
+    { name: "Cranberry", place: "Meghalaya", cost: 340 },
+    { name: "Passion Fruit", place: "Nagaland", cost: 230 },
+    { name: "Star Fruit", place: "Kerala", cost: 100 },
+    { name: "Muskmelon", place: "Punjab", cost: 50 },
+    { name: "Tangerine", place: "Assam", cost: 120 },
+    { name: "Mandarin", place: "Nagaland", cost: 130 },
+    { name: "Avocado", place: "Coorg", cost: 280 },
+    { name: "Pomelo", place: "Assam", cost: 170 },
+    { name: "Sweet Lime", place: "Maharashtra", cost: 60 }
+];
+
+function displayFruits(fruits) {
+    let rows = "";
+    fruits.forEach(f => {
+        rows += `
+        <tr>
+        <td>${f.name}</td>
+        <td>${f.place}</td>
+        <td>${f.cost}</td>
+        </tr>`;
+    });
+    $("#result").html(rows);
+}
+
+displayFruits(fruits); // Display all fruits initially
+
+$("#searchinputx").keyup(function(){
+    let value=$(this).val().trim().toLowerCase();
+        let results=fruits.filter(f=>f.name.toLowerCase().includes(value));
+    //    let rows="";
+    //    results.forEach(f=>{
+    //     rows+=`
+    //     <tr>
+    //     <td>${f.name}</td>
+    //     <td>${f.place}</td>
+    //     <td>${f.cost}</td>
+    //     </tr>`
+    //     });
+     displayFruits(results);
+
+
+
+})
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
