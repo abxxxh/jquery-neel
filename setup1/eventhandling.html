@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENT HANDLING</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+
+</head>
+<body>
+    <button id="mybutton">Click Me </button>
+
+<div id="hoverdiv" style="width: 200px;height: 200px; background-color: blueviolet;"></div>
+
+///focus
+<input id="focusme" type="text" placeholder="focus me"/>
+<input id="blurme" type="text" placeholder="blurme"/>
+<button id="btn">Click Me</button>
+<button id="removeEvent">Disable Click Event</button>
+
+<!-- jquery code -->
+<script>
+
+
+//click()
+$('#mybutton').click(function(){
+    alert('Button clicked!')
+})
+//hover()
+$('#hoverdiv').hover(function(){
+    $(this).css('background-color','blue')
+},function(){
+    $(this).css('background-color','red');
+})
+
+
+
+
+///focus()
+$('#focusme').focus(function () {
+    $(this).css('border', '2px solid red');
+    $(this).css('padding', '5px');
+     $(this).css('margin', '5px');
+});
+//blur
+
+$('#blurme').blur(function(){
+    $(this).css('border','5px solid blue')
+})
+
+//on off 
+// $('#btn').on('click', function () {
+//     alert('Button clicked!');
+// });
+
+// $('#removeEvent').on('click', function () {
+//     $('#btn').off('click');
+// });
+
+
+
+$('#btn').on({
+    click: function () {
+        alert('Clicked');
+    },
+    mouseenter: function () {
+        alert('Mouse entered');
+    },
+    mouseleave: function () {
+        alert('Mouse left');
+    }
+});
+
+
+</script>
+</body>
+
+
+
+
+
+
+
+
+
+</html>

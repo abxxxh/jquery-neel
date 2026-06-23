@@ -5,6 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jquery</title>
     <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <style>
+        .highlight{
+            color: yellow;
+            font-family: 'Courier New', Courier, monospace;
+            background-color: black;
+            
+        }
+        .highlight2{
+            color: yellow;
+            font-family: 'Courier New', Courier, monospace;
+            background-color: black;
+            width: 30px;
+            padding: 50px;
+            
+        }
+        .container{
+
+        }
+    </style>
 </head>
 <body>
     <div>
@@ -14,7 +33,6 @@
         <h1>Selectors</h1>
         <div id="uniqueElement">
                   content
-
         </div>
 
         <div class="box">Content class1</div>
@@ -28,6 +46,7 @@
             <input type="password" placeholder="Enter password"/>
             <input type="text" name="email"/>
             <input type="text" name="username"/>
+            <input id="idselectorfield" type="text"/>
         </form>
         <a href="http://example.com">Example</a>
         <a href="http://example.org">Example Org</a>
@@ -49,15 +68,73 @@
             <p>Not a Direct Child</p>
          </div>
   </div>
+  <!-- ///////////--------------------DOM MANIPULATION------ -->
+
+
+<p>DOM MANIPULATION</p>
+
+
+<div id="contentdom">
+  <p>hey old html</p>
+</div>
+<img id="logo" src="logo.png" alt="logo">
 
 
 
+<div id="appendtesting">
+  <h1>Hey its text from appendtexting deafult</h1>
+</div>
+<div id="preppendtesting">
+  <h1>Hey its text from prependtesting deafult</h1>
+</div>
+
+<div id="toRemove">
+    This will be removed
+</div>
+
+<div id="addclassid">
+
+    <h1>hey inside addclass</h1>
+</div>
+<div id="removeclassid" class="highlight">
+    <h3>hey inside highlist class but going to reove the class using remove ()</h3>
+
+</div>
+<div id="toggleclass">
+    <h3>hey im from toggle class i dont have default class now</h3>
+</div>
+ <button id="myButton">
+     My Button
+ </button>
+
+
+<div class="conteiner3">
+  <button id="myButton3">Clickme2</button>
+</div>
+<!-- //////////////////////////////// -->
+<!-- //sibiling highlighting -->
+<h1>Sibiling Highlighting</h1>
+<div class="sibilingscontainer">
+    <div class="sitems">Item1</div>
+    <div class="sitems">item2</div>
+    <div class="sitems special">item3</div>
+    <div class="sitems">item4</div>
+
+
+</div>
+
+
+
+
+
+
+//////script starts here
     <script>
 ///////element selectors   
 $(document).ready(function(){
-    $('h5').text("Hey abi changed the text..using element selectors.?")
+    $('h5').text("Hey abi changed the text.using element selectors.?")
 })
-$()
+// $()
 //id selectors
 $('#uniqueElement').text('New Content for id')
 /////class selectors
@@ -84,19 +161,68 @@ $('.container p').css('color','blue');
 //--DOM Manipulation
 
 
+// html()
+$('#contentdom').html('<p>it will  add a new html eleemnt to the dom</p>');
+// text()
+
+$('#contentdom').text('new text msg it will chnage only the text');
+
+
+///attr()
+$('#logo').attr('src','new-logo.png');
+$('#logo').attr('alt','new-logo');
+
+
+
+///////////val() it willl chnage the internal value of theinput
+$('#idselectorfield').val('Hey its value given by id selector');
+
+////append() it will merge the html elements one next another but html() will earse the inner elements and place the new elements
+$('#appendtesting').append('<p>hey its appended text</p>').css('border','2px solid black')
+
+////prepend will add new eleemts at the first 
+$('#preppendtesting').prepend('<p>Hey im prepended elements 1st at first i will come<p>')
+$('#preppendtesting').prepend('<p>Hey im prepended elements 2nd at first i will come<p>').css('border','2px solid black')
+
+
+/////remove the html elements remove()
+$('#toRemove').remove();
 
 
 
 
+////if u want to add css class
+
+$('#addclassid').addClass('highlight');
+///remove the clsss
+$('#removeclassid').removeClass('highlight');
 
 
+$('#toggleclass').toggleClass('highlight');
+
+/////////parent()
+
+$('#myButton').click(function(){
+var prntel=$(this).parent();
+prntel.toggleClass('highlight');
 
 
-
-
-
-
-
+});
+$('#myButton3').click(function(){
+    var parentel=$(this).parent();
+    parentel.toggleClass('highlight2')
+})
+// sibilings classs
+// $('.sitems').click(function(){
+//     $(this).siblings().toggleClass('highlight')
+// })
+////special sibiling
+$('.sitems').click(function(){
+    var sibilings=$(this).siblings();
+    sibilings.toggleClass('highlight');
+    var special=$(this).siblings('.special');
+    special.css('background-color','red');
+})
 
     </script>
 </body>
